@@ -86,15 +86,17 @@ mark{background:#fff1c7}
 <noscript>この調査にはJavaScriptが必要です。</noscript>
 </section>
 <section id="watch" hidden>
-<div id="intro" hidden>
-  <header>FAカップ　準々決勝</header>
-  <div class="teams">
-    <div>ウルブス<span>WOL</span></div><b>VS</b>
-    <div>コヴェントリー<span>COV</span></div>
-  </div>
-  <footer>勝ったチームが準決勝に進出</footer>
-</div>
-<div id="stage" hidden>
+<img id="intro"
+     src="intro.png"
+     hidden
+     alt="ウルブス対コヴェントリー 2対1 後半終盤"
+     style="display:block;
+            width:100%;
+            height:auto;
+            min-height:0;
+            padding:0;
+            aspect-ratio:auto;">
+  <div id="stage" hidden>
   <div id="player"></div>
   <div id="picture" hidden>
     <strong>映像を一時中断しています</strong>
@@ -266,6 +268,15 @@ async function init(){
   }else{
     return fail('管理者向け：index.html の FORM_URL にGoogleフォームの回答者用リンクを設定してください。');
   }
+  try {
+  await $('intro').decode();
+} catch {
+  return fail(
+    'intro.pngを読み込めません。ファイル名と保存場所を確認してください。'
+  );
+}
+
+if(phase==='error') return;
   const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';
   api.onerror=()=>fail('YouTubeを読み込めません。');document.head.append(api);
 }
